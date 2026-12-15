@@ -14,6 +14,18 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://muhammadzeeshan-two.vercel.app/#website",
+      "url": "https://muhammadzeeshan-two.vercel.app/",
+      "name": "Muhammad Zeeshan Portfolio",
+      "alternateName": "Muhammad Zeeshan",
+      "description": "Portfolio of Muhammad Zeeshan, frontend developer, UI/UX designer and electrical engineering student in Lahore, Pakistan.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://muhammadzeeshan-two.vercel.app/#person"
+      }
+    },
+    {
       "@type": "ProfilePage",
       "@id": "https://muhammadzeeshan-two.vercel.app/#page",
       "url": "https://muhammadzeeshan-two.vercel.app/",
@@ -28,7 +40,10 @@
         {
           "@id": "https://muhammadzeeshan-two.vercel.app/#guddico"
         }
-      ]
+      ],
+      "isPartOf": {
+        "@id": "https://muhammadzeeshan-two.vercel.app/#website"
+      }
     },
     {
       "@type": "Person",
@@ -54,7 +69,19 @@
         "E-commerce",
         "Python",
         "Generative AI",
-        "Agentic AI"
+        "Agentic AI",
+        "Full-stack web development",
+        "Electrical engineering",
+        "C",
+        "C++",
+        "Supabase"
+      ],
+      "alternateName": "Zeeshan",
+      "image": "https://muhammadzeeshan-two.vercel.app/portrait.webp",
+      "description": "Frontend developer, UI/UX designer and electrical engineering student at UET Lahore with experience in full-stack web development and artificial intelligence.",
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammad-zeeshan-5a9303367",
+        "https://github.com/zeeshanmasood316"
       ]
     },
     {
@@ -89,7 +116,10 @@
 }
 </script>
 <!-- seo:end -->
-  <link rel="icon" href="/mark.svg">
+  <meta property="og:site_name" content="Muhammad Zeeshan Portfolio">
+  <meta name="application-name" content="Muhammad Zeeshan Portfolio">
+  <meta name="apple-mobile-web-app-title" content="Muhammad Zeeshan Portfolio">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
   <link rel="preload" as="image" href="/portrait.webp">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./motion.css">
@@ -263,7 +293,7 @@
 </footer>
 <dialog aria-label="Certificate preview">
   <button aria-label="Close preview"><i data-icon="x"></i></button>
-  <img alt="Enlarged certificate preview">
+  <img alt="">
   <a class="text-link" target="_blank" rel="noopener">Verify certificate <i data-icon="arrow-up-right"></i></a>
 </dialog>
 <div class="pointer" aria-hidden="true"></div>
