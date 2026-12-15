@@ -1,9 +1,5 @@
-@font-face {
-  font-family: DM;
-  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 1000;
-  font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap');
+
 @font-face {
   font-family: Caveat;
   src: url('@fontsource/caveat/files/caveat-latin-700-normal.woff2') format('woff2');
@@ -20,9 +16,9 @@
   color: var(--ink);
   background: var(--paper);
   font:
-    16px DM,
-    Arial,
-    sans-serif;
+    16px 'DM Mono',
+    'Courier New',
+    monospace;
   scroll-behavior: smooth;
   scroll-padding-top: var(--bar);
 }
@@ -119,7 +115,7 @@ nav,
   position: relative;
 }
 .brand {
-  font-weight: 1000;
+  font-weight: 500;
   font-size: 38px;
   letter-spacing: -0.12em;
   line-height: 1;
@@ -147,7 +143,7 @@ nav {
   left: 50%;
   transform: translateX(-50%);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.025em;
 }
 nav a,
@@ -182,7 +178,7 @@ nav a:hover:after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.025em;
   gap: 12px;
   line-height: 1.1;
@@ -294,7 +290,7 @@ nav a:hover:after {
 }
 h1,
 h2 {
-  font-weight: 820;
+  font-weight: 500;
   letter-spacing: -0.071em;
   line-height: 0.92;
   margin-left: -0.055em;
@@ -318,7 +314,7 @@ h1 i {
   text-wrap: balance;
 }
 .copy strong {
-  font-weight: 630;
+  font-weight: 500;
   color: #242422;
 }
 .links {
@@ -387,7 +383,7 @@ h1 i {
 }
 .props {
   font-size: min(4.4vw, 72px);
-  font-weight: 1000;
+  font-weight: 500;
 }
 .props span,
 .props svg {
@@ -448,7 +444,7 @@ h1 i {
   justify-content: space-between;
   height: clamp(75px, 10svh, 110px);
   font-size: 14px;
-  font-weight: 580;
+  font-weight: 500;
   letter-spacing: -0.018em;
   z-index: 2;
 }
@@ -686,7 +682,7 @@ dl {
   align-items: baseline;
 }
 dt {
-  font-weight: 650;
+  font-weight: 500;
   font-size: clamp(17px, 1.34vw, 24px);
 }
 dd {
@@ -776,7 +772,7 @@ footer .wrap > a {
   font-size: clamp(19px, 2.3vw, 40px);
   letter-spacing: -0.045em;
   line-height: 1.65;
-  font-weight: 580;
+  font-weight: 500;
 }
 footer a:hover {
   text-decoration: underline;
@@ -786,14 +782,14 @@ footer a:hover {
   padding: 10px;
 }
 .email span {
-  font-weight: 650;
+  font-weight: 500;
 }
 .end {
   justify-content: space-between;
   border-top: 1px solid #19191855;
   margin-top: 7vw;
   padding-top: 24px;
-  font-weight: 650;
+  font-weight: 500;
 }
 .end a {
   gap: 8px;
@@ -1203,9 +1199,16 @@ html:has(dialog[open]) {
     display: none;
   }
 }
-.study{display:block;width:fit-content;max-width:100%;margin-top:1.5em;padding:.5em 0;font-weight:750;border-bottom:3px solid var(--gold)}
+.study{display:block;width:fit-content;max-width:100%;margin-top:1.5em;padding:.5em 0;font-weight:500;border-bottom:3px solid var(--gold)}
 .study:hover,.networks a:hover{text-decoration:underline}
-.networks{margin-top:1em;font-weight:650}
+.networks{margin-top:1em;font-weight:500}
 .cinema img,.preview img{height:auto}
 .copy p{font-size:clamp(18px,1.54vw,24px);max-width:min(25em,95%);text-wrap:pretty}
 @media(max-width:730px){.copy p{font-size:clamp(16px,4vw,19px);max-width:100%}}
+
+/* Keep wider monospace text from overflowing on small screens. */
+.email a { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 730px) {
+  .links { flex-wrap: wrap; }
+  .networks { overflow-wrap: anywhere; }
+}
