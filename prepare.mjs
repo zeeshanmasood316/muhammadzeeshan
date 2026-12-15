@@ -1,4 +1,4 @@
-﻿import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 
 const file = path => new URL(path,import.meta.url)
 const read = path => readFileSync(file(path),'utf8').replace(/^\uFEFF/, '')
@@ -23,6 +23,7 @@ const profiles=[...new Set(config.sameAs.map(raw=>{
   return url.href
 }))]
 const name='Muhammad Zeeshan'
+const siteName='Muhammad Zeeshan Portfolio'
 const person={
   '@type':'Person','@id':base+'#person',name,url:base,
   jobTitle:'Frontend Developer and UI/UX Designer',
@@ -32,6 +33,10 @@ const person={
   ...(profiles.length ? {sameAs:profiles} : {})
 }
 const ref={'@id':person['@id']}
+const website={
+  '@type':'WebSite','@id':base+'#website',url:base,
+  name:siteName,alternateName:name,inLanguage:'en',publisher:ref
+}
 const projects=[
   ['cinefest','CineFest','https://cinefest-app.vercel.app/',
     'Cinema booking app with interactive seat selection, dynamic pricing and reservation management.'],
@@ -49,10 +54,11 @@ urls.forEach((url,i)=>{
   const page={
     '@type':project?'WebPage':'ProfilePage','@id':url+'#page',url,
     name:project?project.name+' case study by '+name:'Muhammad Zeeshan | Frontend Developer & UI/UX Designer in Lahore',
+    isPartOf:{'@id':website['@id']},
     mainEntity:project?{'@id':project['@id']}:ref,
     ...(project?{author:ref}:{mentions:projects.map(item=>({'@id':item['@id']}))})
   }
-  const graph={'@context':'https://schema.org','@graph':[page,person,...(project?[project]:projects)]}
+  const graph={'@context':'https://schema.org','@graph':[page,person,website,...(project?[project]:projects)]}
   const json=JSON.stringify(graph,null,2).replaceAll('<','\\u003c')
   const head='<link rel="canonical" href="'+url+'">\n<script type="application/ld+json">\n'+json+'\n</script>'
   if(!i)write('homepage-head.html',head)
@@ -62,6 +68,9 @@ urls.forEach((url,i)=>{
   source=source.replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/,()=>[
     '<!-- seo:start -->',noIndex?'<meta name="robots" content="noindex">':'',head,'<!-- seo:end -->'
   ].filter(Boolean).join('\n'))
+  if(!/<meta\b[^>]*property=["']og:site_name["']/i.test(source)) {
+    source=source.replace('</head>', '<meta property="og:site_name" content="'+escape(siteName)+'">\n</head>')
+  }
   if(!i)source=source.replace(/<!-- profiles:start -->[\s\S]*?<!-- profiles:end -->/,()=>[
     '<!-- profiles:start -->',profiles.length?'<p class="networks">'+profileLinks+'</p>':'','<!-- profiles:end -->'
   ].join('\n'))
