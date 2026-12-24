@@ -24,7 +24,7 @@ const profiles=[...new Set(config.sameAs.map(raw=>{
 }))]
 const name='Muhammad Zeeshan'
 const alternateNames=['Zeeshan Masood','Zeeshan']
-const siteName='Muhammad Zeeshan Portfolio'
+const siteName=name
 const person={
   '@type':'Person','@id':base+'#person',name,url:base,
   alternateName:alternateNames,image:base+'portrait.webp',
@@ -38,7 +38,7 @@ const person={
 const ref={'@id':person['@id']}
 const website={
   '@type':'WebSite','@id':base+'#website',url:base,
-  name:siteName,alternateName:name,inLanguage:'en',publisher:ref
+  name:siteName,alternateName:['Muhammad Zeeshan Portfolio','Zeeshan Masood'],inLanguage:'en',publisher:ref
 }
 const projects=[
   ['cinefest','CineFest','https://cinefest-app.vercel.app/',
@@ -73,6 +73,7 @@ urls.forEach((url,i)=>{
   const tag=(attr,key,value)=>'<meta '+attr+'="'+key+'" content="'+escape(String(value))+'">'
   const head=[
     '<link rel="canonical" href="'+url+'">',
+    tag('property','og:site_name',siteName),
     tag('property','og:type',project?'article':'profile'),
     tag('property','og:title',m.title),
     tag('property','og:description',m.description),
@@ -93,19 +94,19 @@ urls.forEach((url,i)=>{
   if(!i)write('homepage-head.html',head)
   const path='site/'+url.slice(base.length)+'index.html'
   let source=read(path)
+    .replace(/<link\b[^>]*rel=["']icon["'][^>]*>/gi,'')
+    .replace(/<meta\b[^>]*property=["']og:site_name["'][^>]*>/gi,'')
+    .replace(/(<meta\b[^>]*name=["'](?:application-name|apple-mobile-web-app-title)["']\s+content=)["'][^"']*["']/gi,(_,prefix)=>prefix+'"'+escape(siteName)+'"')
   source=source.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+escape(m.title)+'</title>')
     .replace(/<meta\b[^>]*name=["']description["'][^>]*>/i,tag('name','description',m.description))
   if(!source.includes('<!-- seo:start -->'))throw Error('Missing SEO slot in '+path)
   source=source.replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/,()=>[
     '<!-- seo:start -->',noIndex?'<meta name="robots" content="noindex">':'',head,'<!-- seo:end -->'
   ].filter(Boolean).join('\n'))
-  if(!/<meta\b[^>]*property=["']og:site_name["']/i.test(source)) {
-    source=source.replace('</head>', '<meta property="og:site_name" content="'+escape(siteName)+'">\n</head>')
-  }
   if(!i)source=source.replace(/<!-- profiles:start -->[\s\S]*?<!-- profiles:end -->/,()=>[
     '<!-- profiles:start -->',profiles.length?'<p class="networks">'+profileLinks+'</p>':'','<!-- profiles:end -->'
   ].join('\n'))
-  write(path,source.trimEnd())
+  write(path,source.replace(/^[ \t]+$/gm,'').trimEnd())
 })
 write('site/public/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>')
