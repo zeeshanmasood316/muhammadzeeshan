@@ -8,4 +8,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio.example/sitemap.xml
+Sitemap: https://muhammadzeeshan-two.vercel.app/sitemap.xml
